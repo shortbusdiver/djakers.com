@@ -1,11 +1,643 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Doug Akers — djakers.com</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Doug Akers, ICAE — Attractions Operations Leader · djakers.com</title>
+<meta name="description" content="Doug Akers, ICAE — theme park and attractions operations leader. Four major park openings across North America and Asia. VP Operations, CTL Maritime." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#0a1f44; --navy-deep:#06142e; --ink:#101014; --yellow:#ffd100; --yellow-soft:#ffdf4d;
+  --bg:#ffffff; --bg-alt:#f2f5fa; --card:#ffffff; --text:#14161c; --muted:#4c5568;
+  --line:#d9dfe9; --chip:#eef1f7; --on-navy:#eef2fb; --on-navy-dim:#b9c6de;
+  --shadow:0 18px 40px rgba(6,20,46,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#071026; --bg-alt:#0a1a38; --card:#0c1e3e; --text:#eef2fb; --muted:#aebdd6;
+    --line:#22345c; --chip:#12264a; --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px}
+h1,h2,h3,.disp{font-family:"Archivo",system-ui,sans-serif;line-height:1.08;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+/* accessibility foundations */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:200;background:var(--yellow);color:#111;font-family:"Archivo";font-weight:800;font-size:15.5px;padding:13px 22px;border-radius:0 0 8px 8px;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 6px var(--navy)}
+main:focus{outline:none;box-shadow:none}
+section p a{text-decoration:underline;text-underline-offset:3px}
+.pause-btn{background:transparent;border:2px solid rgba(255,255,255,.45);color:#fff;min-height:44px;padding:10px 18px;border-radius:999px;font-family:"Archivo";font-weight:800;font-size:14px;cursor:pointer}
+.pause-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.map-alt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px;margin-top:14px}
+.map-alt summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:"Archivo";font-weight:800;font-size:15.5px;padding:10px 0}
+.map-alt p,.map-alt li{font-size:16px}
+.map-alt ul{margin:6px 0 14px;padding-left:20px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head .k{font-family:"Archivo";font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#6e5600;margin:0 0 10px}
+@media (prefers-color-scheme: dark){.sec-head .k{color:var(--yellow)}}
+.sec-head h2{font-size:clamp(30px,4.4vw,44px);font-weight:900;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:18px;margin:12px 0 0}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy-deep);color:#fff;border-bottom:3px solid var(--yellow)}
+.topbar .wrap{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:16px;padding-bottom:13px}
+.brand{display:block;width:100%;text-decoration:none;color:#fff;min-height:44px}
+.brand-name{display:flex;justify-content:space-between;align-items:baseline;width:100%;font-family:"Archivo";font-weight:900;font-size:clamp(30px,6vw,54px);line-height:1;white-space:nowrap}
+.brand-name .brand-y{color:var(--yellow)}
+.brand small{display:block;margin-top:7px;font-family:"Source Sans 3";font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-dim)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+nav.main a{color:var(--on-navy);text-decoration:none;font-weight:600;font-size:15px;padding:7px 11px;border-radius:6px;display:inline-flex;align-items:center;min-height:44px}
+nav.main a:hover,nav.main a:focus-visible{background:rgba(255,209,0,.16);color:#fff}
+@media(max-width:760px){nav.main a{padding:6px 7px;font-size:14px}.brand small{display:none}nav.main{gap:2px;justify-content:space-between}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:64px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:end}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero .role-line{display:inline-flex;align-items:center;gap:10px;background:rgba(255,209,0,.14);border:1px solid rgba(255,209,0,.55);color:var(--yellow-soft);font-weight:700;font-size:14.5px;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(46px,7.2vw,84px);font-weight:900;letter-spacing:-.015em}
+.hero h1 .y{color:var(--yellow)}
+.hero .lede{font-size:clamp(18px,2.2vw,21.5px);color:var(--on-navy);max-width:34em;margin:20px 0 8px}
+.hero .sub{color:var(--on-navy-dim);max-width:36em;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;min-height:44px;font-family:"Archivo";font-weight:800;font-size:15px;text-decoration:none;padding:13px 22px;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.btn-y{background:var(--yellow);color:#111}
+.btn-y:hover{background:var(--yellow-soft)}
+.btn-o{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn-o:hover{border-color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-deep)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:100%;max-height:520px;object-fit:cover;object-position:50% 10%;border-radius:14px 14px 0 0;box-shadow:var(--shadow)}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(6,20,46,.82);color:#fff;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:6px}
+.hero-photo::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:3px solid var(--yellow);border-radius:14px;z-index:0}
+.hero-photo img{position:relative;z-index:1}
+.stats{background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.14)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:26px;padding-bottom:26px}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:22px 10px}}
+.stat b{font-family:"Archivo";font-weight:900;font-size:clamp(28px,4vw,40px);color:var(--yellow);display:block;line-height:1}
+.stat span{color:var(--on-navy);font-weight:600;font-size:14.5px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-grid p{margin:0 0 16px;font-size:18px}
+.pull{background:var(--bg-alt);border-top:5px solid var(--yellow);padding:26px 26px 20px;border-radius:0 0 12px 12px}
+.pull p{font-family:"Archivo";font-weight:700;font-size:20px;line-height:1.35;margin:0 0 10px}
+.pull cite{font-style:normal;color:var(--muted);font-weight:600;font-size:14.5px}
+.principles{display:grid;gap:0;margin-top:8px}
+.principle{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.principle:last-child{border-bottom:none}
+.principle .n{font-family:"Archivo";font-weight:900;font-size:26px;color:var(--navy);background:var(--yellow);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.principle h3{font-size:19px;font-weight:800;margin-bottom:4px}
+.principle p{margin:0;color:var(--muted);font-size:16px}
+
+/* slideshow */
+.show{background:var(--navy-deep);color:#fff}
+.show .sec-head h2{color:#fff}
+.show .sec-head p{color:var(--on-navy-dim)}
+.show .sec-head .k{color:var(--yellow)}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.slide{display:none}
+.slide.active{display:grid;grid-template-columns:1.25fr .75fr}
+@media(max-width:860px){.slide.active{grid-template-columns:1fr}}
+.slide img{width:100%;height:100%;min-height:300px;max-height:480px;object-fit:cover}
+.slide img.fit-full{object-fit:contain;background:var(--navy-deep)}
+.slide .cap{padding:34px 32px;display:flex;flex-direction:column;justify-content:center;background:var(--navy)}
+.slide .cap .tag{align-self:flex-start;background:var(--yellow);color:#111;font-family:"Archivo";font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:5px;margin-bottom:16px}
+.slide .cap .tag.venture{background:#fff;color:var(--navy)}
+.slide .cap .tag.early{background:transparent;color:#fff;border:1.5px dashed var(--yellow)}
+.slide .cap .tag.upcoming{background:transparent;color:var(--yellow-soft);border:1.5px solid var(--yellow)}
+.slide .cap .role-note{margin-top:12px !important;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:14.5px !important;color:var(--on-navy-dim) !important}
+.legend{display:flex;gap:10px 22px;flex-wrap:wrap;margin:-14px 0 20px;font-size:14.5px;font-weight:600;color:var(--on-navy)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.legend .sw-open{background:var(--yellow)}
+.legend .sw-venture{background:#fff}
+.legend .sw-early{background:transparent;border:1.5px dashed var(--yellow)}
+.legend .sw-upcoming{background:transparent;border:1.5px solid var(--yellow)}
+.slide .cap h3{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:6px}
+.slide .cap .where{color:var(--yellow-soft);font-weight:700;margin:0 0 12px}
+.slide .cap p{color:var(--on-navy);margin:0;font-size:16.5px}
+.show-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
+.arrow-btn{background:transparent;border:2px solid rgba(255,255,255,.45);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.arrow-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.dots{display:flex;gap:2px;flex-wrap:wrap}
+.dot{width:44px;height:44px;border-radius:50%;border:none;background:transparent;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.dot::after{content:"";width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.45);display:block}
+.dot.on::after{background:var(--yellow)}
+.slide-count{font-family:"Archivo";font-weight:700;color:var(--on-navy-dim);font-size:14px;letter-spacing:.08em}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:860px){.thumbs{grid-template-columns:repeat(3,1fr)}}
+.thumb{border:3px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer;padding:0;background:none}
+.thumb img{height:74px;width:100%;object-fit:cover}
+.thumb.on{border-color:var(--yellow)}
+.thumb:focus-visible,.arrow-btn:focus-visible,.dot:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* resume */
+.timeline{position:relative;margin-left:8px;padding-left:34px;border-left:3px solid var(--line)}
+.t-item{position:relative;padding:0 0 34px}
+.t-item::before{content:"";position:absolute;left:-45px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--yellow);border:3px solid var(--navy)}
+.t-item .yrs{font-family:"Archivo";font-weight:800;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:#6e5600}
+@media (prefers-color-scheme: dark){.t-item .yrs{color:var(--yellow)}}
+.t-item h3{font-size:21px;font-weight:800;margin:3px 0 2px}
+.t-item .org{font-weight:700;color:var(--muted);margin:0 0 6px}
+.t-item p{margin:0;max-width:46em}
+.t-item.next{background:var(--bg-alt);border:1px dashed var(--navy);border-radius:12px;padding:20px 22px;margin-bottom:34px}
+@media (prefers-color-scheme: dark){.t-item.next{border-color:var(--yellow)}}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.mini h3{font-size:19px;font-weight:800;border-bottom:3px solid var(--yellow);padding-bottom:8px;margin-bottom:14px}
+.mini ul{margin:0;padding-left:20px}
+.mini li{margin-bottom:9px}
+.mini li b{font-weight:700}
+
+/* expertise */
+.exp-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+@media(max-width:860px){.exp-list{grid-template-columns:1fr}}
+.exp{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.exp .n{font-family:"Archivo";font-weight:900;font-size:15px;color:var(--navy);background:var(--chip);border-radius:8px;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){.exp .n{color:var(--yellow)}}
+.exp h3{font-size:18.5px;font-weight:800;margin-bottom:3px}
+.exp p{margin:0;color:var(--muted);font-size:16px}
+
+/* trackers */
+.track{background:var(--bg-alt)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{font-family:"Archivo";font-weight:800;font-size:15px;padding:11px 18px;min-height:44px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--text);cursor:pointer}
+@media (prefers-color-scheme: dark){.tab{border-color:var(--yellow)}}
+.tab.on{background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.tab.on{background:var(--yellow);color:#111}}
+.panel{display:none}
+.panel.on{display:block}
+.panel .note{color:var(--muted);margin:0 0 20px;max-width:46em}
+.lived-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.lived-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.lived-grid{grid-template-columns:1fr}}
+.lived{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:10px;padding:22px}
+@media (prefers-color-scheme: dark){.lived{border-top-color:var(--yellow)}}
+.lived h3{font-size:21px;font-weight:900}
+.lived .yrs{font-family:"Archivo";font-weight:800;color:#6e5600;font-size:14px;letter-spacing:.06em}
+@media (prefers-color-scheme: dark){.lived .yrs{color:var(--yellow)}}
+.lived p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chipx{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15.5px;display:inline-flex;gap:8px;align-items:center}
+.chipx small{color:var(--muted);font-weight:600}
+.chipx.next{border-style:dashed;border-color:#8a6d00;color:var(--text)}
+@media (prefers-color-scheme: dark){.chipx.next{border-color:var(--yellow)}}
+.park-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.park-tools input{flex:1;min-width:220px;font:inherit;padding:12px 16px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--text)}
+.park-tools .count{font-family:"Archivo";font-weight:800;font-size:14px;color:var(--muted)}
+.park-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.park-list{grid-template-columns:1fr}}
+.park{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.park b{font-size:16.5px}
+.park small{display:block;color:var(--muted);font-weight:600}
+.park .badge{font-family:"Archivo";font-weight:800;font-size:11px;letter-spacing:.09em;text-transform:uppercase;background:var(--chip);padding:5px 9px;border-radius:5px;white-space:nowrap}
+.park .badge.open{background:var(--yellow);color:#111}
+.empty-note{display:none;color:var(--muted);font-weight:600}
+.park .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.park .badge.water{background:#d7ecfa;color:#0b3d5c}
+@media (prefers-color-scheme: dark){.park .badge.water{background:#123c5c;color:#bfe3fa}}
+.park .badge.closed{background:#454b57;color:#fff}
+.park .badge.show{background:#fde3b0;color:#5c3a00}
+@media (prefers-color-scheme: dark){.park .badge.show{background:#5c3d08;color:#ffe1a1}}
+
+
+/* contact / footer */
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff;font-size:clamp(28px,4vw,40px);font-weight:900}
+.contact p{color:var(--on-navy);max-width:40em}
+.contact .k{font-family:"Archivo";font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin:0 0 10px}
+.contact-cards{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.contact-cards a{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:16px 20px;text-decoration:none;color:#fff;min-width:230px}
+.contact-cards a:hover{border-color:var(--yellow)}
+.contact-cards b{font-family:"Archivo";display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow-soft);margin-bottom:4px}
+footer{background:var(--navy-deep);color:var(--on-navy-dim);padding:26px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:#fff}
+.draft-note{background:var(--yellow);color:#111;font-weight:700;text-align:center;padding:9px 16px;font-size:14.5px}
+
+/* world map */
+.map-block{margin-bottom:36px}
+.map-head{display:flex;justify-content:space-between;gap:14px 28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.map-head h3{font-size:25px;font-weight:900}
+.map-head p{margin:7px 0 0;color:var(--muted);max-width:42em}
+.map-legend{display:flex;gap:9px 22px;flex-wrap:wrap;font-weight:700;font-size:15px;padding-bottom:4px}
+.map-legend span{display:inline-flex;align-items:center;gap:8px}
+.map-legend i{width:18px;height:18px;border-radius:5px;display:inline-block;flex:none;border:1.5px solid var(--navy-deep)}
+.map-legend .sw-lived{background:var(--navy)}
+.map-legend .sw-visited{background:var(--yellow)}
+.map-legend .sw-none{background:var(--card)}
+.map-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#dfe5ee;box-shadow:var(--shadow)}
+#worldMap{height:540px;width:100%}
+@media(max-width:760px){#worldMap{height:400px}}
+.map-loading{padding:26px;font-weight:600;color:#33415c;margin:0}
+.map-note{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.map-fallback{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.map-fallback.show{display:block}
+.map-fallback h4{font-family:"Archivo";font-weight:800;margin:0 0 8px;font-size:17px}
+.map-fallback table{width:100%;border-collapse:collapse;font-size:15.5px}
+.map-fallback th,.map-fallback td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.map-fallback th{font-family:"Archivo";font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.chipx.lived-chip{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chipx.lived-chip small{color:var(--yellow-soft)}
+.chipx.visited-chip{border-color:#b69100}
+
+/* parks map + expandable list */
+.park-map-block{margin-bottom:26px}
+#parkMap{height:480px;width:100%}
+@media(max-width:760px){#parkMap{height:380px}}
+.park-map-fallback{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.park-map-fallback.show{display:block}
+.park-map-fallback h4{font-family:"Archivo";font-weight:800;margin:0 0 6px;font-size:17px}
+.park-map-fallback p{margin:0;color:var(--muted)}
+.park-selected{margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--yellow);border-radius:8px;padding:12px 16px;font-size:16px;min-height:24px}
+.park-selected b{font-family:"Archivo";font-weight:800}
+.park-selected .hint{color:var(--muted);font-weight:600}
+.park-selected .tagx{font-family:"Archivo";font-weight:800;font-size:11px;letter-spacing:.09em;text-transform:uppercase;background:var(--chip);padding:4px 8px;border-radius:5px;margin-left:8px;white-space:nowrap}
+.park-selected .tagx.water{background:#d7ecfa;color:#0b3d5c}
+@media (prefers-color-scheme: dark){.park-selected .tagx.water{background:#123c5c;color:#bfe3fa}}
+.park-selected .tagx.closed{background:#454b57;color:#fff}
+.park-selected .tagx.show{background:#fde3b0;color:#5c3a00}
+@media (prefers-color-scheme: dark){.park-selected .tagx.show{background:#5c3d08;color:#ffe1a1}}
+.park-list-box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.park-expand{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;border:none;cursor:pointer;text-align:left;padding:20px 22px;font:inherit}
+.park-expand:hover{background:var(--navy-deep)}
+.park-expand:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.park-expand .t{font-family:"Archivo";font-weight:900;font-size:20px;display:block;line-height:1.2}
+.park-expand .s{display:block;color:var(--on-navy-dim);font-size:15px;font-weight:600;margin-top:3px}
+.park-expand .chev{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--yellow);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:19px;transition:transform .25s ease}
+.park-expand[aria-expanded="true"] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.park-expand .chev{transition:none}}
+.park-list-wrap{padding:22px}
+.park-list-wrap[hidden]{display:none}
+.park-list-box .park-tools{margin-bottom:18px}
+</style>
 </head>
 <body>
-<h1>Doug Akers</h1>
-<p>Personal website coming soon.</p>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="DJAKERS.COM — Doug Akers, ICAE"><span class="brand-name" aria-hidden="true"><span>D</span><span>J</span><span class="brand-y">A</span><span class="brand-y">K</span><span class="brand-y">E</span><span class="brand-y">R</span><span class="brand-y">S</span><span>.</span><span>C</span><span>O</span><span>M</span></span><small>Doug Akers · ICAE</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#resume">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="role-line"><span aria-hidden="true">●</span> VP Operations, CTL Maritime</span>
+      <h1>Doug<br />Akers<span class="y">, ICAE</span></h1>
+      <p class="lede">I open attractions and experiences, build the teams that run them, and help new ventures get from blueprint to first guest.</p>
+      <p class="sub">More than 25 years in theme parks and attractions — from a first job in 1998 to senior operations leadership across the US and Asia, including four major park openings. Based in Orlando, Florida; at home on three continents.</p>
+      <div class="hero-cta">
+        <a class="btn btn-y" href="#portfolio">See the projects</a>
+      </div>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <img src="assets/headshot.jpg" alt="Professional headshot portrait of Doug Akers in a dark suit jacket and blue shirt against a grey background" />
+      <figcaption>Doug Akers, ICAE · VP Operations, CTL Maritime</figcaption>
+    </figure>
+  </div>
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>25+</b><span>Years in attractions</span></div>
+      <div class="stat"><b>4</b><span>Major park openings</span></div>
+      <div class="stat"><b>4</b><span>Countries lived in</span></div>
+      <div class="stat"><b>3</b><span>Continents worked</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO SLIDESHOW -->
+<section class="show" id="portfolio" aria-labelledby="h-portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Portfolio</p>
+      <h2 id="h-portfolio">The openings &amp; the projects</h2>
+      <p>Nine projects, three continents. The label on each slide states the role exactly — an opening Doug was there for, hands-on, an early-development project he supported in planning only, or an upcoming project in development.</p>
+    </div>
+
+    <div class="legend" aria-label="How to read the slide labels">
+      <span><i class="sw-open"></i> Opening — on the opening team</span>
+      <span><i class="sw-early"></i> Early development — planning support only, not the opening team</span>
+      <span><i class="sw-upcoming"></i> Upcoming — in development, not yet open</span>
+    </div>
+
+    <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Project portfolio slideshow">
+      <article class="slide active">
+        <img src="assets/sandycay.jpg" alt="Aerial rendering of Sandy Cay island in the Bahamas, showing sandy coves, turquoise lagoons, thatched-roof buildings, pools and solar panels" />
+        <div class="cap"><span class="tag upcoming">Upcoming · Bahamas</span><h3>Operational Readiness — Sandy Cay</h3><p class="where">CTL Maritime, MSC Group · Bahamas · Winter 2027/2028</p><p>A new island destination in the Bahamas, shown here in an aerial rendering. Doug is working with the team to prepare Sandy Cay for its planned opening in the 2027/2028 winter season — building the operations, teams and guest experience for a shoreside concept still in development.</p><p class="role-note">Upcoming project — in development and not yet open, slated for the 2027/2028 winter season.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/jurassic.jpg" alt="Entrance sign for Jurassic World Adventure at Universal Beijing Resort, framed by palm trees" />
+        <div class="cap"><span class="tag">Opening · Beijing</span><h3>Universal Beijing Resort</h3><p class="where">2016 – 2022 · Director → VP Park Operations</p><p>Six years working with the team — from project team through to VP Park Operations and opening. Home of Jurassic World Adventure — winner of a 2023 Thea Award.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/uss.jpg" alt="The Universal Studios Singapore entrance arch and globe on Sentosa Island" />
+        <div class="cap"><span class="tag">Opening · Singapore</span><h3>Universal Studios Singapore</h3><p class="where">2009 – 2016 · Resorts World Sentosa</p><p>Working with the opening team for Southeast Asia's first Universal park, arriving in Singapore in 2009 as part of Resorts World Sentosa's opening programme.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/sea.jpg" alt="Guests silhouetted in front of the huge Open Ocean habitat window at S.E.A. Aquarium, Singapore" />
+        <div class="cap"><span class="tag">Opening · Singapore</span><h3>S.E.A. Aquarium &amp; Marine Life Park</h3><p class="where">Resorts World Sentosa · Opening team</p><p>Working with the team across Marine Life Park — at its debut home to one of the world's largest oceanariums — alongside Dolphin Island, where the team built marine operations and guest experience from zero.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/cove.jpg" alt="Slides and pools at Adventure Cove Waterpark on Sentosa Island, Singapore" />
+        <div class="cap"><span class="tag">Opening · Singapore</span><h3>Adventure Cove Waterpark</h3><p class="where">Resorts World Sentosa · Opening team</p><p>Part of Marine Life Park at Resorts World Sentosa — a tropical waterpark with high-speed slides alongside snorkelling with tropical fish. Working with the team on the park's overall operation for opening — bringing the full waterpark experience together from scratch.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/hardrock.jpg" alt="Hard Rock Park in Myrtle Beach, with its giant guitar sign and the Led Zeppelin coaster across the water" />
+        <div class="cap"><span class="tag">Opening · Myrtle Beach</span><h3>Hard Rock Park</h3><p class="where">2007 – 2008 · Myrtle Beach, South Carolina</p><p>The rock-'n'-roll theme park years: working with the team that opened Hard Rock Park in 2008 — a bold, music-first concept, and an early masterclass in what opening a park really demands of its people.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/horror.jpg" alt="Universal Horror Unleashed at night at AREA15 in Las Vegas, guests walking toward the illuminated entrance sign" />
+        <div class="cap"><span class="tag">Opening · Las Vegas</span><h3>Universal Horror Unleashed</h3><p class="where">2022 – 2026 · VP → SVP, New Ventures Operations Development · Opening team</p><p>Working with the opening team for Universal's year-round horror experience at AREA15 in Las Vegas — hands-on alongside the team through its opening, taking the Halloween Horror Nights playbook and building it with the team to run every night of the year. A major New Ventures project of Doug's final Universal chapter, and one he was there to open with the team.</p></div>
+      </article>
+      <article class="slide">
+        <img src="assets/kids.jpg" alt="Aerial concept art of Universal Kids Resort in Frisco, Texas, showing the park lands and colourful resort hotel" />
+        <div class="cap"><span class="tag early">Early development · Frisco, Texas</span><h3>Universal Kids Resort</h3><p class="where">New Ventures · Early development &amp; planning</p><p>Universal's first resort designed specifically for younger children and their families, in Frisco, Texas. Doug worked with the team on its early development and planning as part of the New Ventures work.</p><p class="role-note">Early-stage role only — Doug was not part of this resort's opening team.</p></div>
+      </article>
+      <article class="slide">
+        <img class="fit-full" src="assets/uk.jpg" alt="Conceptual artist rendering of the planned Universal United Kingdom resort near Bedford, England, with themed lands around a central lake" />
+        <div class="cap"><span class="tag early">Early development · Bedford, England</span><h3>Universal United Kingdom Resort</h3><p class="where">New Ventures · Early development &amp; planning</p><p>Universal's planned first theme park and resort in the UK and Europe, near Bedford, England — shown here in concept art. Doug worked with the team on its early development and planning as part of the New Ventures work.</p><p class="role-note">Early-stage role only — Doug was not part of this resort's opening team.</p></div>
+      </article>
+    </div>
+
+    <div class="show-controls">
+      <button class="arrow-btn" id="prevBtn" aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+      <div class="dots" id="dots" role="group" aria-label="Choose slide">
+        <button class="dot on" type="button" aria-label="Go to slide 1: Operational Readiness — Sandy Cay" aria-current="true"></button>
+        <button class="dot" type="button" aria-label="Go to slide 2: Universal Beijing Resort" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 3: Universal Studios Singapore" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 4: S.E.A. Aquarium &amp; Marine Life Park" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 5: Adventure Cove Waterpark" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 6: Hard Rock Park" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 7: Universal Horror Unleashed" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 8: Universal Kids Resort" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to slide 9: Universal United Kingdom Resort" aria-current="false"></button>
+      </div>
+      <span class="slide-count" id="slideCount" aria-hidden="true">1 / 9</span>
+      <span class="sr-only" id="slideStatus" role="status" aria-live="polite"></span>
+      <button class="pause-btn" id="pauseBtn" type="button">Pause slideshow</button>
+      <button class="arrow-btn" id="nextBtn" aria-label="Next slide"><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="thumbs" id="thumbs">
+      <button class="thumb on" type="button" aria-label="Go to slide 1: Operational Readiness — Sandy Cay" aria-current="true"><img src="assets/sandycay.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 2: Universal Beijing Resort" aria-current="false"><img src="assets/jurassic.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 3: Universal Studios Singapore" aria-current="false"><img src="assets/uss.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 4: S.E.A. Aquarium &amp; Marine Life Park" aria-current="false"><img src="assets/sea.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 5: Adventure Cove Waterpark" aria-current="false"><img src="assets/cove.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 6: Hard Rock Park" aria-current="false"><img src="assets/hardrock.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 7: Universal Horror Unleashed" aria-current="false"><img src="assets/horror.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 8: Universal Kids Resort" aria-current="false"><img src="assets/kids.jpg" alt="" /></button>
+      <button class="thumb" type="button" aria-label="Go to slide 9: Universal United Kingdom Resort" aria-current="false"><img src="assets/uk.jpg" alt="" /></button>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" aria-labelledby="h-resume">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Résumé / CV</p>
+      <h2 id="h-resume">Almost three decades, four openings</h2>
+      <p>Full profile on <a href="https://www.linkedin.com/in/dougakers" target="_blank" rel="noopener"><b>LinkedIn</b><span class="sr-only"> (opens in new tab)</span></a></p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item">
+        <p class="yrs">Nov 2026 – present</p>
+        <h3>VP Operations</h3>
+        <p class="org">CTL Maritime</p>
+        <p>Vice President of Operations for CTL Maritime, part of MSC Cruises, leading land-based operations and new shoreside concepts, bringing park-opening and operations-development experience to maritime operations.</p>
+      </div>
+      <div class="t-item">
+        <p class="yrs">Aug 2022 – Oct 2026</p>
+        <h3>VP → SVP, Operations Development – New Ventures</h3>
+        <p class="org">Universal Destinations &amp; Experiences</p>
+        <p>VP, New Ventures Operations (Aug 2022 – May 2025), then SVP, Operations Development – New Ventures (Jun 2025 – Oct 2026). Senior operations-development leadership for new ventures, closing out ten years in his second Universal stint (2016–2026): opening team for Horror Unleashed in Las Vegas; early development and planning support for Kids Resort and the UK Bedford development.</p>
+      </div>
+      <div class="t-item">
+        <p class="yrs">May 2016 – Aug 2022</p>
+        <h3>Director → Sr. Director → VP Park Operations</h3>
+        <p class="org">Universal Beijing Resort</p>
+        <p>Joined as Director Operations (2016–17), Sr. Director (2018–21), then VP Park Operations (2021–22) through the resort's opening. Universal Studios Beijing received a 2023 Thea Award.</p>
+      </div>
+      <div class="t-item">
+        <p class="yrs">Feb 2009 – May 2016</p>
+        <h3>Opening Teams — Studios, Waterpark &amp; Aquarium</h3>
+        <p class="org">Resorts World Sentosa, Singapore</p>
+        <p>Seven years in Singapore across the openings of Universal Studios Singapore, Adventure Cove Waterpark and S.E.A. Aquarium / Marine Life Park.</p>
+      </div>
+      <div class="t-item">
+        <p class="yrs">2007 – 2008</p>
+        <h3>Opening Team</h3>
+        <p class="org">Hard Rock Park, Myrtle Beach, SC</p>
+        <p>Part of the team for the park's 2008 opening season.</p>
+      </div>
+      <div class="t-item">
+        <p class="yrs">2004 – 2007</p>
+        <h3>Operations</h3>
+        <p class="org">Universal Orlando Resort</p>
+        <p>First Universal chapter, in Orlando — the home base he keeps returning to.</p>
+      </div>
+      <div class="t-item">
+        <p class="yrs">From 1998</p>
+        <h3>Early Career</h3>
+        <p class="org">Busch Gardens Tampa · SeaWorld</p>
+        <p>Started in the industry in 1998 in Florida — Tampa-born, and in attractions ever since.</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="mini">
+        <h3>Education &amp; credentials</h3>
+        <ul>
+          <li><b>B.S. Hospitality Management</b> — Theme Park &amp; Attractions, UCF Rosen College of Hospitality Management ('07)</li>
+          <li><b>Study abroad</b> — MCI Management Center Innsbruck, Austria</li>
+          <li><b>ICAE</b> — IAAPA Certified Attractions Executive; also ICAL</li>
+          <li>IAAPA Institute for Attractions Managers, Paris · IAAPA Executive Education, San Diego State University</li>
+          <li>Earlier studies: USF General Studies / Civil Engineering</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Industry service &amp; honours</h3>
+        <ul>
+          <li><b>Chair</b> — UCF Rosen College Theme Park &amp; Attractions Advisory Board</li>
+          <li>IAAPA North American Advisory Board (2025–2026) · IAAPA Asian Regional Advisory Board</li>
+          <li><b>Chair</b> — IAAPA Asia-Pacific Membership Committee (2015–2017)</li>
+          <li>IAAPA Asia-Pacific Education Subcommittee member (2018)</li>
+          <li>IAAPA Young Professional Committee member</li>
+          <li>IAAPA Awards Task Force (2023) · IAAPA Awards Committee (2024–2026)</li>
+          <li>IAAPA COVID-19 Task Force — Asia-Pacific webinar panel (2020)</li>
+          <li>IAAPA Show Ambassador (2006–2013) · Show Ambassador Manager, Asian Attractions Expo — Singapore, Hong Kong, Beijing (2011–2014)</li>
+          <li>IAAPA instructor &amp; Safety Institute instructor; IAAPA Expo presenter (Orlando &amp; Asia)</li>
+          <li><b>Thea Award 2023</b> — Universal Beijing, Jurassic World Adventure</li>
+          <li><b>IAAPA Young Professional of the Year</b> (2016)</li>
+          <li><b>President Award</b> — Universal Beijing Resort (2019)</li>
+          <li>Beijing Culture Ambassador (2019) · Teamwork in Action, Q1 2020</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <p class="k">Contact</p>
+    <h2 id="h-contact">Talk openings, operations — or just parks.</h2>
+    <p>Doug is based in Orlando, Florida, and is VP Operations at CTL Maritime. For advisory conversations, IAAPA and Rosen College work, the fastest route is email at doug@djakers.com or LinkedIn.</p>
+    <div class="contact-cards">
+      <a href="mailto:doug@djakers.com"><b>Email</b>doug@djakers.com</a>
+      <a href="https://www.linkedin.com/in/dougakers" target="_blank" rel="noopener"><b>LinkedIn</b>linkedin.com/in/dougakers<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Doug Akers, ICAE</b> · djakers.com</span>
+    <span>Orlando, Florida · “Travel the globe. Meet amazing people.”</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- Slideshow ----
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var thumbsBox = document.getElementById('thumbs');
+  var count = document.getElementById('slideCount');
+  var idx = 0, timer = null;
+  slides.forEach(function(s, i){
+    var titleEl = s.querySelector('h3');
+    var title = titleEl ? titleEl.textContent : ('Slide ' + (i+1));
+    s.setAttribute('aria-roledescription', 'slide');
+    s.setAttribute('aria-label', (i+1) + ' of ' + slides.length + ': ' + title);
+    var d = dotsBox.children[i];
+    if (!d){
+      d = document.createElement('button');
+      d.className = 'dot' + (i===0 ? ' on' : '');
+      d.type = 'button';
+      dotsBox.appendChild(d);
+    }
+    d.setAttribute('aria-label', 'Go to slide ' + (i+1) + ': ' + title);
+    d.setAttribute('aria-current', i===0 ? 'true' : 'false');
+    d.addEventListener('click', function(){ go(i); restart(); });
+    var t = thumbsBox.children[i];
+    if (!t){
+      t = document.createElement('button');
+      t.className = 'thumb' + (i===0 ? ' on' : '');
+      t.type = 'button';
+      var im = document.createElement('img');
+      im.src = s.querySelector('img').getAttribute('src');
+      im.alt = '';
+      t.appendChild(im);
+      thumbsBox.appendChild(t);
+    }
+    t.setAttribute('aria-label', 'Go to slide ' + (i+1) + ': ' + title);
+    t.setAttribute('aria-current', i===0 ? 'true' : 'false');
+    var tim = t.querySelector('img');
+    if (tim) tim.setAttribute('alt', '');
+    t.addEventListener('click', function(){ go(i); restart(); });
+  });
+  var dots = dotsBox.children, thumbs = thumbsBox.children;
+  var statusEl = document.getElementById('slideStatus');
+  var pauseBtn = document.getElementById('pauseBtn');
+  function slideTitle(i){
+    var h = slides[i].querySelector('h3');
+    return h ? h.textContent : ('Slide ' + (i+1));
+  }
+  function go(n){
+    slides[idx].classList.remove('active');
+    dots[idx].classList.remove('on');
+    dots[idx].setAttribute('aria-current', 'false');
+    thumbs[idx].classList.remove('on');
+    thumbs[idx].setAttribute('aria-current', 'false');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('active');
+    dots[idx].classList.add('on');
+    dots[idx].setAttribute('aria-current', 'true');
+    thumbs[idx].classList.add('on');
+    thumbs[idx].setAttribute('aria-current', 'true');
+    count.textContent = (idx+1) + ' / ' + slides.length;
+    if (statusEl) statusEl.textContent = 'Slide ' + (idx+1) + ' of ' + slides.length + ': ' + slideTitle(idx);
+  }
+  // Auto-advance only when the visitor has not asked for reduced motion,
+  // with a pause control, and it stops on hover or keyboard focus.
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var playing = false;
+  function clearTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+  function armTimer(){
+    clearTimer();
+    if (playing && !reduceMotion.matches) timer = setInterval(function(){ go(idx+1); }, 7000);
+  }
+  function updatePauseBtn(){
+    if (pauseBtn) pauseBtn.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
+  }
+  function restart(){ armTimer(); }
+  document.getElementById('prevBtn').addEventListener('click', function(){ go(idx-1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ go(idx+1); restart(); });
+  if (pauseBtn) pauseBtn.addEventListener('click', function(){
+    playing = !playing;
+    armTimer();
+    updatePauseBtn();
+  });
+  var stageEl = document.getElementById('stage');
+  var controlsEl = document.querySelector('.show-controls');
+  [stageEl, controlsEl].forEach(function(zone){
+    if (!zone) return;
+    zone.addEventListener('mouseenter', clearTimer);
+    zone.addEventListener('mouseleave', armTimer);
+  });
+  var portfolioEl = document.getElementById('portfolio');
+  if (portfolioEl) portfolioEl.addEventListener('focusin', function(){
+    if (playing){ playing = false; clearTimer(); updatePauseBtn(); }
+  });
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function(){
+    if (reduceMotion.matches){ playing = false; clearTimer(); updatePauseBtn(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('#stage, .show-controls, #thumbs')) return;
+    if (e.key === 'ArrowLeft'){ go(idx-1); restart(); }
+    if (e.key === 'ArrowRight'){ go(idx+1); restart(); }
+  });
+  if (!reduceMotion.matches){ playing = true; armTimer(); }
+  updatePauseBtn();
+  if (statusEl) statusEl.textContent = 'Slide 1 of ' + slides.length + ': ' + slideTitle(0);
+})();
+</script>
 </body>
 </html>
